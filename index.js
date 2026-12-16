@@ -1,19 +1,5 @@
-/**
- *          Rules
- *          -----
- *  1. Rock beats Scissors
- *  2. Scissors beats Paper
- *  3. Paper beats Rock
- */
-
 let humanScore = 0,
   computerScore = 0;
-
-// alert(`welcome!
-// Let's play Rock Paper Scissors Game.
-// Choose between "Rock", "Paper", and "Scissors"`)
-
-// function that randomly gets a computer choice
 
 function getComputerChoice() {
   let choice = "";
@@ -29,7 +15,6 @@ function getComputerChoice() {
   return choice;
 }
 
-// function that gets a human choice
 function getHumanChoice() {
   let choice = "";
   let userInput = prompt(
@@ -48,7 +33,6 @@ function getHumanChoice() {
   return choice;
 }
 
-// function that play a single round
 function playRound(humanChoice, computerChoice) {
   let winner = 0;
 
@@ -59,7 +43,7 @@ function playRound(humanChoice, computerChoice) {
     console.log(
       `Computer Wins! ${computerChoice.toUpperCase()} beats ${humanChoice.toUpperCase()}`,
     );
-  } else if (computerChoice === "scissor" && humanChoice === "paper") {
+  } else if (computerChoice === "scissors" && humanChoice === "paper") {
     computerScore += 1;
     winner = computerScore;
     console.log(
@@ -85,6 +69,44 @@ function playRound(humanChoice, computerChoice) {
   return winner;
 }
 
-const humanSelection = getHumanChoice();
-const computerSelection = getComputerChoice();
-playRound(humanSelection, computerSelection)
+function playGame() {
+  const humanSelection = getHumanChoice();
+  const computerSelection = getComputerChoice();
+
+  playRound(humanSelection, computerSelection);
+  console.log("*****************************+*****************************");
+}
+
+function getWinner(humanScore, computerScore) {
+  for (i = 1; i <= +5; i++) {
+    playGame();
+  }
+  humanScore++;
+  computerScore++;
+}
+
+function setWinner() {
+  let winner = "";
+  getWinner();
+
+  if (humanScore > computerScore) {
+    winner = "Human";
+    winningScore = humanScore;
+  } else if (computerScore > humanScore) {
+    winner = "Computer";
+    winningScore = computerScore;
+  } else {
+    winner = "Tie";
+    winningScore = humanScore;
+  }
+
+  if (winner === "Tie") console.log(`Game over. It's a tie.`);
+  else if (winner === "Computer")
+    console.log(
+      `Game Over. The ${winner} wins, taking ${winningScore} rounds.`,
+    );
+  else console.log(`Game over. You win by ${winningScore} rounds.`);
+}
+
+alert(`Let's play Rock-Paper-Scissors game!`)
+setWinner();
